@@ -1,0 +1,40 @@
+on',
+  'https://drive.google.com/file/d/1o7J_UDHHf4GWKCC9dbQ5PI5ExqeFCtCN/view | Quran Lesson 2 | Lesson',
+  // 'https://drive.google.com/file/d/FILE_ID/view | Tajweed Lesson | Tajweed',
+ ];
+ var list=LINKS.map(function(l){var p=l.split('|'),id=(p[0].match(/[-\w]{25,}/)||[''])[0];return{id:id,title:(p[1]||'Lesson').trim(),tag:(p[2]||'Lesson').trim()}}).filter(function(v){return v.id});
+ var box=document.getElementById('vcontent'),fl=document.getElementById('filters'),md=document.getElementById('vmodal'),fr=document.getElementById('vframe'),cur=0,last=null,cards=[];
+ if(!list.length){
+  box.innerHTML='<div class="vempty rv in"><h3>Lesson videos on Google Drive</h3><p>Open the library to watch recorded lessons and recitation.</p><a class="btn fill" href="'+FOLDER+'" target="_blank" rel="noopener">Watch the videos</a></div>';
+ }else{
+  var g=document.createElement('div');g.className='vgrid n'+list.length;
+  list.forEach(function(v,i){
+   var c=document.createElement('button');c.type='button';c.className='vcard'+(list.length===1?' solo':(i===0&&list.length>2?' feat':''));c.setAttribute('aria-label','Play '+v.title);c.dataset.tag=v.tag;
+   c.innerHTML='<div class="vthumb"><img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id='+v.id+'&sz=w1000" onerror="this.remove()"><span class="vplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></div><div class="vmeta"><span></span><h3></h3></div>';
+   c.querySelector('.vmeta span').textContent=v.tag;c.querySelector('h3').textContent=v.title;
+   c.addEventListener('click',function(){show(i,c)});g.appendChild(c);cards.push(c);
+  });
+  box.appendChild(g);
+  var tags=[];list.forEach(function(v){if(tags.indexOf(v.tag)<0)tags.push(v.tag)});
+  if(tags.length>1){fl.hidden=false;['All'].concat(tags).forEach(function(t,k){var f=document.createElement('button');f.type='button';f.className='fbtn';f.textContent=t;f.setAttribute('aria-pressed',k===0);
+   f.addEventListener('click',function(){fl.querySelectorAll('.fbtn').forEach(function(x){x.setAttribute('aria-pressed',x===f)});cards.forEach(function(c){c.classList.toggle('hide',t!=='All'&&c.dataset.tag!==t)})});fl.appendChild(f)})}
+ }
+ function show(i,c){
+  cur=(i+list.length)%list.length;if(c)last=c;var v=list[cur];
+  document.getElementById('vtitle').textContent=v.title;document.getElementById('vsub').textContent=v.tag+'  ('+(cur+1)+'/'+list.length+')';
+  fr.innerHTML='';var f=document.createElement('iframe');f.src='https://drive.google.com/file/d/'+v.id+'/preview';f.title=v.title;f.allow='autoplay; fullscreen';f.allowFullscreen=true;fr.appendChild(f);
+  document.getElementById('vnote').innerHTML='Video not playing? <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/'+v.id+'/view">Open it in Drive</a>';
+  md.classList.add('open');document.body.style.overflow='hidden';document.getElementById('vclose').focus();
+ }
+ function close(){md.classList.remove('open');fr.innerHTML='';document.body.style.overflow='';if(last)last.focus()}
+ document.getElementById('vclose').addEventListener('click',close);
+ document.getElementById('vprev').addEventListener('click',function(){show(cur-1)});
+ document.getElementById('vnext').addEventListener('click',function(){show(cur+1)});
+ md.addEventListener('click',function(e){if(e.target===md)close()});
+ addEventListener('keydown',function(e){if(!md.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+ var ids=['home','about','teaching','videos','experience','education','contact'],ls=m.querySelectorAll('a');
+ if('IntersectionObserver' in window){var so=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){ls.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+x.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});ids.forEach(function(i){var e=document.getElementById(i);if(e)so.observe(e)})}
+})();
+</script>
+</body>
+</html>
