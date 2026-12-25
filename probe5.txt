@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Youssef Ibrahem Dorgham — Online Quran Tutor</title>
+<meta name="claude:search" content="Portfolio website of Youssef Ibrahem Dorgham, an online Quran tutor from Fayoum, Egypt. Teaching of Quran recitation, Tajweed, Noorani Qaida and Islamic Studies, a lesson video gallery, experience at Noorayn Academy and contact links. Deep green and gold design with light and dark mode.">
+<meta name="description" content="Youssef Ibrahem Dorgham — Online Quran Tutor with 500+ hours of teaching at Noorayn Academy. Watch real lessons in Quran recitation, Tajweed and Noorani Qaida.">
+<meta name="theme-color" content="#123D32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F5ED;--bg2:#EAE3D5;--surf:#FFFDF8;--ink:#242823;--mute:#4a5148;--head:#123D32;--acc:#1B604B;--gold:#B79A63;--line:rgba(183,154,99,.55);--deep:#123D32;--ondeep:#F8F5ED;--btn:#123D32;--onbtn:#F8F5ED;--hdr:rgba(248,245,237,.92);--shadow:rgba(18,61,50,.55);color-scheme:light;
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1512;--bg2:#101D18;--surf:#142620;--ink:#E7E2D4;--mute:#A8B2A9;--head:#F2ECDB;--acc:#72C7A6;--gold:#C9AE78;--line:rgba(201,174,120,.32);--deep:#0A2019;--ondeep:#F2ECDB;--btn:#C9AE78;--onbtn:#0B1512;--hdr:rgba(11,21,18,.9);--shadow:rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1512;--bg2:#101D18;--surf:#142620;--ink:#E7E2D4;--mute:#A8B2A9;--head:#F2ECDB;--acc:#72C7A6;--gold:#C9AE78;--line:rgba(201,174,120,.32);--deep:#0A2019;--ondeep:#F2ECDB;--btn:#C9AE78;--onbtn:#0B1512;--hdr:rgba(11,21,18,.9);--shadow:rgba(0,0,0,.8);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}p{margin:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0;color:var(--head);letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.label{font:600 .8rem/1 var(--sans);letter-spacing:.14em;color:var(--acc)}
+.pattern{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23B79A63' stroke-opacity='.2' stroke-width='1'%3E%3Cpath d='M40 4 76 40 40 76 4 40Z'/%3E%3Cpath d='M40 20 60 40 40 60 20 40Z'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3C/g%3E%3C/svg%3E")}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.7rem;border-radius:999px;font:600 .95rem/1 var(--sans);border:1px solid var(--btn);transition:background .3s,color .3s,transform .3s;cursor:pointer}
+.btn.fill{background:var(--btn);color:var(--onbtn)}.btn.fill:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.line{color:var(--head);background:transparent;border-color:var(--gold)}.btn.line:hover{background:var(--gold);color:var(--onbtn);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding:22px 0}
+header.scrolled{background:var(--hdr);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);padding:12px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font:700 1.02rem var(--serif);letter-spacing:.16em;color:var(--head)}
+.brand span{font:500 .62rem var(--sans);letter-spacing:.22em;color:var(--gold)}
+.links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.links a{font:500 .9rem var(--sans);position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .3s}
+.links a:hover::after,.links a.on::after{width:100%}
+.tools{display:flex;align-items:center;gap:12px}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--head);cursor:pointer;display:inline-grid;place-items:center;
